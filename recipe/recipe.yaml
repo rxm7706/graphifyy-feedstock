@@ -9,7 +9,7 @@ package:
   version: ${{ version }}
 
 source:
-  url: https://pypi.org/packages/source/g/graphifyy/graphifyy-${{ version }}.tar.gz
+  url: https://files.pythonhosted.org/packages/source/g/graphifyy/graphifyy-${{ version }}.tar.gz
   sha256: 4fb3789197f0d003f0b9d5c3f4c6921d300de11a78ee80c0a8087ab94de90d84
 
 build:
@@ -24,13 +24,13 @@ requirements:
   host:
     - python ${{ python_min }}.*
     - pip
-    - setuptools >=77
+    - setuptools >=68
   run:
     - python >=${{ python_min }}
     - networkx >=3.4
     - numpy >=1.21
     - rapidfuzz >=3.0
-    - tree_sitter >=0.25,<0.26
+    - tree_sitter >=0.23.0,<0.26
     - tree-sitter-python >=0.23,<0.26
     - tree-sitter-javascript >=0.23,<0.26
     - tree-sitter-typescript >=0.23,<0.25
@@ -56,7 +56,6 @@ requirements:
     - tree-sitter-fortran >=0.6,<0.8
     - tree-sitter-bash >=0.23,<0.27
     - tree-sitter-json >=0.23,<0.26
-    - pyyaml >=6.0
   run_constraints:
     - anthropic
     - boto3
@@ -85,7 +84,7 @@ tests:
       pip_check: true
       python_version:
         - ${{ python_min }}.*
-        - '*'
+        - "*"
   - requirements:
       run:
         - pip
@@ -104,4 +103,5 @@ about:
 extra:
   recipe-maintainers:
     - killua156
+    - mgorny
     - rxm7706
